@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Humble Bundle Steam Info",
+  "version": "1.0.0",
+  "description": "Adds a Steam store link and review rating beneath each game on Humble Bundle game-bundle pages.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.humblebundle.com/*",
+    "https://store.steampowered.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.humblebundle.com/games/*",
+        "https://www.humblebundle.com/software/*",
+        "https://www.humblebundle.com/books/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

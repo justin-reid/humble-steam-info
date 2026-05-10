@@ -1,0 +1,13 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Build artifacts
+*.zip
+node_modules/
+dist/
